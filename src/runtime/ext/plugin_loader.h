@@ -8,6 +8,7 @@
 
 #include "nevr/plugin_interface.h"
 #include "runtime/ext/plugin_load_plan.h"  // PluginPhase
+#include "runtime/ext/plugin_manifest.h"   // PluginManifestEntry (GetPluginReport)
 
 // Load the plugins config.yaml lists for `phase` from the plugins/ subdirectory:
 // the entries marked `early: true` in the early pass, the rest in the normal one
@@ -76,6 +77,11 @@ inline constexpr int CapsLoadPriority(uint32_t caps) {
 // Returns "[]" before LoadPlugins(), after UnloadPlugins(), or when no plugins
 // are configured. Only the client login sends it; server registration does not.
 std::string BuildPluginManifestJson();
+
+// The loader's report as a copy, one entry per entry of config.yaml's `plugins:` list in list order (what BuildPluginManifestJson
+// writes as JSON), for nevr_pluginmgr::BuildRows (ext/plugin_manager_model.h). Empty before LoadPlugins(), after UnloadPlugins()
+// and when no plugins are configured.
+std::vector<PluginManifestEntry> GetPluginReport();
 
 // ============================================================================
 // Test hooks — enabled only when NEVR_TEST_HOOKS is defined.

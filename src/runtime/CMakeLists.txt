@@ -364,6 +364,8 @@ set(PATCHES_HEADERS
     "ext/plugin_load_plan_build.h"
     "ext/plugin_manifest.h"
     "ext/plugin_manager_model.h"
+    "ext/plugin_manager_summary.h"
+    "patch/plugins_tip.h"
     "ext/module_loader.h"
     "hook/process_memory.h"
     "hook/addresses.h"
@@ -2471,6 +2473,14 @@ if(BUILD_TESTING)
     target_include_directories(test_menu_version_label PRIVATE ${CMAKE_SOURCE_DIR}/src)
     target_link_libraries(test_menu_version_label PRIVATE nevr::plugin_sdk GTest::gtest GTest::gtest_main)
     gtest_discover_tests(test_menu_version_label DISCOVERY_MODE PRE_TEST)
+
+    # test_plugins_tip.cpp (#1857, header-only patch/plugins_tip.h and ext/plugin_manager_summary.h): the PLUGINS tile's tip
+    # caption: the summary of the plugin manager rows, the caption composed from it, and which SetText write is the tile's.
+    add_executable(test_plugins_tip tests/test_plugins_tip.cpp)
+    set_source_files_properties(tests/test_plugins_tip.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+    target_include_directories(test_plugins_tip PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    target_link_libraries(test_plugins_tip PRIVATE nevr::plugin_sdk GTest::gtest GTest::gtest_main)
+    gtest_discover_tests(test_plugins_tip DISCOVERY_MODE PRE_TEST)
 
     # test_equipment_refire.cpp (#2121, header-only patch/equipment_refire_rules.h; the Quest host test compiles the same header).
     add_executable(test_equipment_refire tests/test_equipment_refire.cpp)

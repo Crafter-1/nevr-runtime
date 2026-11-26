@@ -50,6 +50,9 @@
 #include "runtime/hook/load_timing.h"
 #include "runtime/server/join_hold.h"
 #include "runtime/ext/plugin_loader.h"
+#include "runtime/ext/plugin_manager_model.h"
+#include "runtime/ext/plugin_manager_summary.h"
+#include "runtime/patch/menu_version_label.h"
 #include "runtime/ext/plugin_trust.h"
 #include "runtime/ext/self_provenance.h"
 #include "extension/module_interface.h"
@@ -953,6 +956,12 @@ void RunDeferredRuntimeBootstrap(PVOID pGame, const char* trigger) {
 
   // Load external plugins from plugins/ subdirectory
   LoadPlugins();
+  // #1857: the PLUGINS tile's tip shows how many of the enabled plugins loaded. Built once here, from the loader's report;
+  // the SetText hook (patch/menu_version_label.cpp) only reads it. A client only: a dedicated server draws no menu, so it
+  // publishes nothing and logs no tile line.
+  if (g_isServer == FALSE) {
+    nevr_menu_version_label::PublishPluginsSummary(nevr_pluginmgr::CardText(nevr_pluginmgr::BuildRows(GetPluginReport())));
+  }
   // The custom-map channel (docs/adr/0048): with maps.base_url unset it writes one Info record and nothing else. Otherwise its boot
   // mount registers the cached groups' sets, scripts and aliases before the registry mounts. Once per process.
   nevr_map_channel::pc::Boot(reinterpret_cast<std::uintptr_t>(GetModuleHandleA(nullptr)), g_isServer != FALSE);

@@ -3,7 +3,8 @@
 // PURE and PCH-safe on purpose, like plugin_manifest.h: std types and the loader header's constants only, no
 // windows.h, no Log, no globals, no I/O. It turns the loader's report (PluginManifestEntry: one per entry of
 // config.yaml's `plugins:` list, in list order, disabled and failed entries included) into the rows the manager shows.
-// Nothing in the runtime calls it yet; the page that shows the rows is a separate change.
+// boot.cpp calls BuildRows once, after the normal LoadPlugins() pass, for the summary on the PLUGINS tile's tip
+// (plugin_manager_summary.h); no page lists the rows themselves.
 
 #pragma once
 

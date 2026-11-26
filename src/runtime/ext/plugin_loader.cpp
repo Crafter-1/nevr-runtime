@@ -171,6 +171,11 @@ std::string BuildPluginManifestJson() {
 }
 
 
+std::vector<PluginManifestEntry> GetPluginReport() {
+  std::lock_guard<std::mutex> lock(g_pluginReportMutex);
+  return g_pluginReport;
+}
+
 // N134 S6: required-aware load failure. A plugin the config declared
 // `required: true` that fails to load or init is FATAL on a dedicated server
 // (ServerFatal -> ForceFatalExit; the same N120 rule modules follow) and a hard
